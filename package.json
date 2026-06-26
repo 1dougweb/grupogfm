@@ -1,0 +1,18 @@
+{
+  "name": "tema-grupogfm",
+  "version": "1.0.0",
+  "description": "Tema WordPress Afirma Sign - Comunicação Visual",
+  "scripts": {
+    "dev": "tailwindcss -i ./resources/css/input.css -o ./assets/css/main.css --watch",
+    "build": "tailwindcss -i ./resources/css/input.css -o ./assets/css/main.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.13",
+    "tailwindcss": "^3.4.1"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.1",
+    "bootstrap-icons": "^1.11.3",
+    "leaflet": "^1.9.4"
+  }
+}

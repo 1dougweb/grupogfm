@@ -1,0 +1,149 @@
+/* Mega Menu — campos customizados em Aparência > Menus */
+
+.afirma-menu-fields {
+    margin: 12px 0 4px;
+    padding: 0;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.afirma-menu-fields__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    border-bottom: 3px solid #F05C36;
+}
+
+.afirma-menu-fields__header .dashicons {
+    color: #F05C36;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.afirma-menu-fields__body {
+    padding: 14px;
+}
+
+.afirma-menu-fields__row {
+    margin-bottom: 14px;
+}
+
+.afirma-menu-fields__row:last-child {
+    margin-bottom: 0;
+}
+
+.afirma-menu-fields__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.afirma-menu-fields__hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #646970;
+    line-height: 1.4;
+}
+
+.afirma-menu-fields__checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 12px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.afirma-menu-fields__checkbox:hover {
+    border-color: #F05C36;
+    background: #fff8f3;
+}
+
+.afirma-menu-fields__checkbox input {
+    margin: 2px 0 0;
+}
+
+.afirma-menu-fields__checkbox-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1.4;
+}
+
+.afirma-menu-fields__select {
+    width: 100%;
+    max-width: 100%;
+}
+
+.afirma-menu-fields__extra {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #dcdcde;
+}
+
+.afirma-menu-fields__image-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.afirma-menu-fields__image-row .widefat {
+    flex: 1;
+    min-width: 0;
+}
+
+.afirma-menu-fields__image-row .button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.afirma-menu-fields__preview {
+    margin-top: 10px;
+    padding: 8px;
+    background: #f6f7f7;
+    border: 1px dashed #c3c4c7;
+    border-radius: 4px;
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.afirma-menu-fields__preview:empty {
+    display: none;
+}
+
+.afirma-menu-fields__preview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 100px;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.afirma-menu-fields__preview-placeholder {
+    font-size: 11px;
+    color: #a7aaad;
+    font-style: italic;
+}

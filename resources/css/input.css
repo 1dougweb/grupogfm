@@ -1,0 +1,466 @@
+/* =============================================================================
+   TAILWIND DIRECTIVES
+   ============================================================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   BOOTSTRAP ICONS — fonte hospedada localmente
+   (as fontes ficam em ./fonts/ após o npm install + cópia)
+   ============================================================================= */
+@font-face {
+  font-family: "bootstrap-icons";
+  font-display: swap;
+  src:
+    url("../../fonts/bootstrap-icons.woff2") format("woff2"),
+    url("../../fonts/bootstrap-icons.woff") format("woff");
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================================================
+   REVEAL ANIMATIONS
+   ============================================================================= */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .reveal-delay-100 {
+    transition-delay: 100ms;
+  }
+
+  .reveal-delay-200 {
+    transition-delay: 200ms;
+  }
+
+  .reveal-delay-300 {
+    transition-delay: 300ms;
+  }
+
+  .reveal-delay-400 {
+    transition-delay: 400ms;
+  }
+
+  .reveal-top {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .reveal-top.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .reveal-left.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .reveal-right.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  /* Glassmorphism subtle */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* =============================================================================
+   SERVICE CARDS — archive de serviços
+   ============================================================================= */
+@layer components {
+  .service-card-excerpt {
+    position: relative;
+    max-height: 4.25rem;
+    overflow: hidden;
+  }
+
+  .service-card-excerpt::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.75rem;
+    background: linear-gradient(to top, #fff 25%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  .service-card-excerpt p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: #6b7280;
+  }
+
+  /* Mega menu — slide vertical (max-height, estilo Preline) */
+  .afirma-mega-menu {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    top: 68px;
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  .afirma-mega-menu.is-open {
+    pointer-events: auto;
+  }
+
+  /* Ponte invisível entre o link do header e o painel */
+  .afirma-mega-menu.is-open::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 16px;
+  }
+
+  .afirma-mega-menu__track {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: max-height;
+  }
+
+  .afirma-mega-menu.is-open .afirma-mega-menu__track {
+    max-height: 80vh;
+  }
+
+  .afirma-mega-menu__panel {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Bento grid — layout 100% CSS Grid (ref: ACM 2×2 esq., Letra topo dir., Projetos 2 linhas dir.) */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bento-grid__acm {
+    aspect-ratio: 16 / 9;
+  }
+
+  .bento-grid__letra {
+    aspect-ratio: 4 / 3;
+  }
+
+  .bento-grid__adesivos,
+  .bento-grid__sinal,
+  .bento-grid__projetos {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 768px) {
+    .bento-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+      align-items: stretch;
+    }
+
+    .bento-grid__acm {
+      grid-column: 1 / 9;
+      grid-row: 1 / 3;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .bento-grid__letra {
+      grid-column: 9 / 13;
+      grid-row: 1 / 3;
+    }
+
+    .bento-grid__adesivos,
+    .bento-grid__sinal,
+    .bento-grid__projetos {
+      grid-row: 3;
+      aspect-ratio: 4 / 3;
+    }
+
+    .bento-grid__adesivos {
+      grid-column: 1 / 5;
+    }
+
+    .bento-grid__sinal {
+      grid-column: 5 / 9;
+    }
+
+    .bento-grid__projetos {
+      grid-column: 9 / 13;
+    }
+  }
+
+  .service-page-banner {
+    min-height: clamp(280px, 42vh, 420px);
+  }
+
+  .service-page-banner__overlay--main {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(105deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.68) 45%, rgba(0, 0, 0, 0.42) 100%);
+  }
+
+  .service-page-banner__overlay--bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 55%);
+  }
+
+  .service-page-banner__glow {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    top: -80px;
+    left: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 18% 18%, rgba(170, 55, 0, 0.55) 0%, rgba(120, 35, 0, 0.25) 40%, transparent 68%);
+  }
+
+  .service-page-banner__dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.13;
+    background-image: radial-gradient(circle at 1.5px 1.5px, white 1px, transparent 0);
+    background-size: 36px 36px;
+  }
+
+  .service-page-banner__accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 5;
+    background: linear-gradient(90deg, transparent, #F05C36 30%, #F05C36 70%, transparent);
+  }
+
+  .service-page-banner__badge {
+    background: rgba(248, 110, 8, 0.15);
+    border-color: rgba(248, 110, 8, 0.35);
+    color: #F05C36;
+  }
+
+  .afirma-breadcrumbs--dark .afirma-breadcrumbs__link {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .afirma-breadcrumbs--dark .afirma-breadcrumbs__link:hover {
+    color: #F05C36;
+  }
+
+  .afirma-breadcrumbs--dark .afirma-breadcrumbs__sep {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .afirma-breadcrumbs--dark .afirma-breadcrumbs__current {
+    color: #F05C36;
+  }
+}
+
+/* =============================================================================
+   UTILITÁRIOS GLOBAIS
+   ============================================================================= */
+[x-cloak] {
+  display: none !important;
+}
+
+.stroke-title {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+  color: transparent;
+}
+
+/* =============================================================================
+   HEADER SCROLL TRANSITION
+   ============================================================================= */
+header {
+  transition: background .4s ease, box-shadow .4s ease, padding .3s ease;
+}
+
+/* =============================================================================
+   NAVEGAÇÃO — Magic Pill Nav
+   ============================================================================= */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 8px;
+  opacity: .55;
+  transition: opacity .2s ease;
+  z-index: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+.nav-link.is-active {
+  opacity: 1;
+  font-weight: 800;
+}
+
+/* Magic Pill Slider */
+#nav-slider {
+  position: absolute;
+  height: 36px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  transition:
+    left .28s cubic-bezier(.4, 0, .2, 1),
+    top .28s cubic-bezier(.4, 0, .2, 1),
+    width .28s cubic-bezier(.4, 0, .2, 1),
+    opacity .18s ease;
+}
+
+/* =============================================================================
+   TYPOGRAPHY / PROSE
+   ============================================================================= */
+.prose {
+  color: #4b5563;
+  max-width: 100%;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: #0A0A0A !important;
+  margin-top: 2em !important;
+  margin-bottom: 1em !important;
+}
+
+.prose p {
+  margin-bottom: 1.8em;
+  line-height: 1.8;
+}
+
+.prose blockquote {
+  font-style: italic;
+  border-left: 4px solid #F05C36 !important;
+  background: #f8fafc;
+  padding: 2rem !important;
+  border-radius: 0 1rem 1rem 0;
+  color: #1e293b !important;
+}
+
+.prose ul li::marker {
+  color: #F05C36;
+}
+
+.prose img {
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  margin: 3rem 0;
+}
+
+/* =============================================================================
+   OFFCANVAS MENU
+   ============================================================================= */
+.afirma-offcanvas {
+  background: #0A0A0A;
+}
+
+.afirma-offcanvas a {
+  transition: color .2s ease, padding-left .2s ease;
+}
+
+.afirma-offcanvas a:hover {
+  padding-left: 6px;
+}
+
+/* Scrollbar do offcanvas */
+.afirma-offcanvas ::-webkit-scrollbar {
+  width: 3px;
+}
+
+.afirma-offcanvas ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.afirma-offcanvas ::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+/* =============================================================================
+   LEAFLET MAP
+   ============================================================================= */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-popup-tip {
+  display: none;
+}
